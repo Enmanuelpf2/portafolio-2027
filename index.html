@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enmanuel Pérez Figueroa | Backend Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Fondo animado de red de nodos (Canvas JS) -->
+  <canvas id="network-canvas" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Barra de navegación -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#hero" class="brand">
+        <span class="brand-bracket">&lt;</span>DEV_BACKEND<span class="brand-bracket">/&gt;</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#stack">// STACK</a>
+        <a href="#simulator">// API_LIVE</a>
+        <a href="#projects">// PROYECTOS</a>
+        <a href="#certifications">// CERTIFICACIONES</a>
+        <a href="#contact">// CONTACTO</a>
+      </nav>
+      <div class="system-status" title="Estado del sistema simulado">
+        <span class="status-dot"></span>
+        <span class="mono">SYS: ONLINE</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero container">
+      <div class="hero-text reveal">
+        <div class="terminal-pill mono">
+          <span class="prompt">$</span> whoami --name="Enmanuel Pérez Figueroa"
+        </div>
+        <h1>
+          Enmanuel Pérez — Sistemas <span class="highlight">Backend</span> de alto rendimiento.
+        </h1>
+        <p class="subtitle mono">
+          &gt; <span id="typewriter"></span><span class="cursor">_</span>
+        </p>
+        <p class="hero-desc">
+          Especializado en arquitectura de APIs robustas, optimización de bases de datos relacionales y despliegue en contenedores. Código limpio, baja latencia y alta disponibilidad.
+        </p>
+        <div class="hero-actions">
+          <a href="#simulator" class="btn btn-primary">Probar API Simulator</a>
+          <a href="#projects" class="btn btn-outline">Ver Arquitectura</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric">
+            <span class="metric-val mono" data-target="99.9">0</span><span class="metric-unit mono">%</span>
+            <span class="metric-label">Uptime SLA</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val mono" data-target="14">0</span><span class="metric-unit mono">ms</span>
+            <span class="metric-label">Latencia Media</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val mono" data-target="100">0</span><span class="metric-unit mono">%</span>
+            <span class="metric-label">Dockerized</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="avatar-frame">
+          <div class="hud-corner top-left"></div>
+          <div class="hud-corner top-right"></div>
+          <div class="hud-corner bottom-left"></div>
+          <div class="hud-corner bottom-right"></div>
+          <div class="scan-line"></div>
+          <img src="assets/profile.jpg" alt="Foto de perfil de Enmanuel Pérez Figueroa" id="profile-img" />
+          <div class="hud-telemetry mono">
+            <span>ID: ENMANUEL_PEREZ</span>
+            <span>LOC: DOCKER_HOST</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="stack" class="section container">
+      <div class="section-header reveal">
+        <span class="section-tag mono">// CORE_STACK</span>
+        <h2>Infraestructura &amp; Tecnologías</h2>
+      </div>
+
+      <div class="stack-grid">
+        <article class="tech-card reveal" data-tilt>
+          <div class="card-top">
+            <span class="tech-badge mono">PYTHON 3.12+</span>
+            <span class="tech-icon mono">py</span>
+          </div>
+          <h3>Python</h3>
+          <p>Desarrollo asíncrono con <code>asyncio</code>, tipado estático estricto, patrones de diseño y automatización de pipelines.</p>
+          <div class="progress-bar"><div class="progress-fill" style="--w: 95%"></div></div>
+        </article>
+
+        <article class="tech-card reveal" data-tilt>
+          <div class="card-top">
+            <span class="tech-badge mono">ASGI / PYDANTIC</span>
+            <span class="tech-icon mono">⚡</span>
+          </div>
+          <h3>FastAPI</h3>
+          <p>APIs RESTful ultrarrápidas, validación de esquemas con Pydantic v2, autenticación JWT/OAuth2 y documentación OpenAPI automática.</p>
+          <div class="progress-bar"><div class="progress-fill" style="--w: 92%"></div></div>
+        </article>
+
+        <article class="tech-card reveal" data-tilt>
+          <div class="card-top">
+            <span class="tech-badge mono">RDBMS / SQL</span>
+            <span class="tech-icon mono">db</span>
+          </div>
+          <h3>MySQL</h3>
+          <p>Modelado relacional normalizado, indexación avanzada, optimización de queries, transacciones ACID y migraciones seguras.</p>
+          <div class="progress-bar"><div class="progress-fill" style="--w: 88%"></div></div>
+        </article>
+
+        <article class="tech-card reveal" data-tilt>
+          <div class="card-top">
+            <span class="tech-badge mono">CONTAINERS</span>
+            <span class="tech-icon mono">🐳</span>
+          </div>
+          <h3>Docker</h3>
+          <p>Contenerización multi-stage, orquestación local con Docker Compose, redes aisladas y entornos reproducibles de desarrollo a producción.</p>
+          <div class="progress-bar"><div class="progress-fill" style="--w: 90%"></div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive FastAPI + MySQL + Docker Simulator -->
+    <section id="simulator" class="section container">
+      <div class="section-header reveal">
+        <span class="section-tag mono">// LIVE_API_SIMULATOR</span>
+        <h2>Terminal &amp; Endpoints Interactivos</h2>
+        <p class="section-desc">Haz clic en un endpoint para simular una petición real a través de FastAPI, MySQL y Docker.</p>
+      </div>
+
+      <div class="simulator-box reveal">
+        <div class="endpoints-panel">
+          <div class="panel-title mono">ROUTES (FastAPI v0.115)</div>
+          <button class="endpoint-btn active" data-endpoint="health">
+            <span class="method get">GET</span>
+            <span class="path mono">/api/v1/health</span>
+          </button>
+          <button class="endpoint-btn" data-endpoint="projects">
+            <span class="method get">GET</span>
+            <span class="path mono">/api/v1/projects</span>
+          </button>
+          <button class="endpoint-btn" data-endpoint="docker">
+            <span class="method get">GET</span>
+            <span class="path mono">/api/v1/docker/ps</span>
+          </button>
+          <button class="endpoint-btn" data-endpoint="contact">
+            <span class="method post">POST</span>
+            <span class="path mono">/api/v1/ping</span>
+          </button>
+        </div>
+
+        <div class="console-panel">
+          <div class="console-header mono">
+            <div class="dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span id="console-status">HTTP 200 OK • 11ms</span>
+          </div>
+          <div class="console-body mono">
+            <div class="log-stream" id="sql-log"></div>
+            <pre id="json-output"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section container">
+      <div class="section-header reveal">
+        <span class="section-tag mono">// DEPLOYED_SYSTEMS</span>
+        <h2>Proyectos Destacados</h2>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-meta mono">FASTAPI • MYSQL • REDIS</div>
+          <h3>Core Banking &amp; Ledger API</h3>
+          <p>Microservicio transaccional con bloqueo optimista en MySQL, validación estricta en FastAPI y auditoría en tiempo real.</p>
+          <ul class="project-specs mono">
+            <li>&gt; +3,500 req/seg bajo carga</li>
+            <li>&gt; Cobertura de tests Pytest: 94%</li>
+          </ul>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-meta mono">DOCKER • PYTHON • NGINX</div>
+          <h3>Cluster Multi-Servicio Dockerizado</h3>
+          <p>Arquitectura reproducible con Docker Compose integrando API Python, base de datos MySQL con volúmenes persistentes y reverse proxy.</p>
+          <ul class="project-specs mono">
+            <li>&gt; Imágenes multi-stage &lt; 120MB</li>
+            <li>&gt; Healthchecks automáticos</li>
+          </ul>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-meta mono">PYTHON • ASYNCIO • SQL</div>
+          <h3>Motor ETL &amp; Analytics</h3>
+          <p>Pipeline asíncrono para ingesta masiva de eventos, normalización de datos y carga por lotes optimizada hacia MySQL.</p>
+          <ul class="project-specs mono">
+            <li>&gt; Reducción del 65% en tiempo de carga</li>
+            <li>&gt; Logs estructurados en JSON</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="section container">
+      <div class="section-header reveal">
+        <span class="section-tag mono">// CERTIFICATIONS</span>
+        <h2>Certificaciones</h2>
+        <p class="section-desc">Credenciales técnicas y especializaciones verificadas.</p>
+      </div>
+
+      <div class="certs-grid">
+        <article class="cert-card reveal" data-tilt>
+          <a href="assets/cert-1.pdf" target="_blank" rel="noopener noreferrer" class="cert-preview" title="Abrir certificado en PDF">
+            <img src="assets/cert-1.png" alt="Certificado Administrador de bases de datos - Enmanuel Pérez Figueroa" />
+          </a>
+          <div class="cert-info">
+            <span class="tech-badge mono">FUNDACIÓN CARLOS SLIM • 83 HRS</span>
+            <h3>Administrador de bases de datos</h3>
+            <p class="mono">Jul. 2026 • Puntaje: 8.22 • Folio: 357B3C6C</p>
+            <a href="https://capacitateparaelempleo.org/verifica/07db1d20-af10-4e7f-ba0e-5ddcd83d3b9c/357b3c6c-d196-4250-b03d-3585d76eafc4" target="_blank" rel="noopener noreferrer" class="cert-link mono">Verificar autenticidad &rarr;</a>
+          </div>
+        </article>
+
+        <article class="cert-card reveal" data-tilt>
+          <a href="assets/cert-2.pdf" target="_blank" rel="noopener noreferrer" class="cert-preview" title="Abrir certificado en PDF">
+            <img src="assets/cert-2.png" alt="Certificado IA Generativa - Enmanuel Pérez Figueroa" />
+          </a>
+          <div class="cert-info">
+            <span class="tech-badge mono">FUNDACIÓN CARLOS SLIM • 4 HRS</span>
+            <h3>IA Generativa</h3>
+            <p class="mono">Ago. 2026 • Puntaje: 9.0 • Folio: 99914AAF</p>
+            <a href="https://capacitateparaelempleo.org/verifica/07db1d20-af10-4e7f-ba0e-5ddcd83d3b9c/99914aaf-7d02-4fe2-a8b6-b2f3af354117" target="_blank" rel="noopener noreferrer" class="cert-link mono">Verificar autenticidad &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section container">
+      <div class="contact-box reveal">
+        <div class="section-header">
+          <span class="section-tag mono">// ESTABLISH_CONNECTION</span>
+          <h2>¿Hablamos de tu próximo sistema?</h2>
+        </div>
+        <form id="contact-form" class="contact-form">
+          <div class="form-row">
+            <div class="input-group">
+              <label for="name" class="mono">Nombre</label>
+              <input type="text" id="name" placeholder="Tu nombre o empresa" required />
+            </div>
+            <div class="input-group">
+              <label for="email" class="mono">Email</label>
+              <input type="email" id="email" placeholder="correo@ejemplo.com" required />
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="message" class="mono">Payload (Mensaje)</label>
+            <textarea id="message" rows="4" placeholder="Cuéntame sobre el proyecto backend, API o arquitectura..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary mono">POST /api/v1/contact</button>
+          <div id="form-feedback" class="form-feedback mono" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container mono">
+    <span>&copy; 2026 Backend Engineering Portfolio • Built with HTML, CSS &amp; Vanilla JS</span>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
