@@ -1,3 +1,195 @@
+// 0. Theme & Language State
+const rootEl = document.documentElement;
+const themeToggleBtn = document.getElementById('theme-toggle');
+const langToggleBtn = document.getElementById('lang-toggle');
+
+let currentTheme = localStorage.getItem('portfolio-theme') || 'dark';
+let currentLang = localStorage.getItem('portfolio-lang') || 'es';
+
+const i18n = {
+  es: {
+    'nav.stack': '// STACK',
+    'nav.api': '// API_LIVE',
+    'nav.projects': '// PROYECTOS',
+    'nav.certs': '// CERTIFICACIONES',
+    'nav.contact': '// CONTACTO',
+    'hero.title': 'Enmanuel Pérez Figueroa — Sistemas <span class="highlight">Backend</span> de alto rendimiento.',
+    'hero.desc': 'Especializado en arquitectura de APIs robustas, optimización de bases de datos relacionales y despliegue en contenedores. Código limpio, baja latencia y alta disponibilidad.',
+    'hero.cta1': 'Probar API Simulator',
+    'hero.cta2': 'Ver Arquitectura',
+    'hero.m1': 'Uptime SLA',
+    'hero.m2': 'Latencia Media',
+    'hero.m3': 'Dockerized',
+    'stack.heading': 'Infraestructura &amp; Tecnologías',
+    'stack.python': 'Desarrollo asíncrono con <code>asyncio</code>, tipado estático estricto, patrones de diseño y automatización de pipelines.',
+    'stack.fastapi': 'APIs RESTful ultrarrápidas, validación de esquemas con Pydantic v2, autenticación JWT/OAuth2 y documentación OpenAPI automática.',
+    'stack.mysql': 'Modelado relacional normalizado, indexación avanzada, optimización de queries, transacciones ACID y migraciones seguras.',
+    'stack.docker': 'Contenerización multi-stage, orquestación local con Docker Compose, redes aisladas y entornos reproducibles de desarrollo a producción.',
+    'sim.heading': 'Terminal &amp; Endpoints Interactivos',
+    'sim.desc': 'Haz clic en un endpoint para simular una petición real a través de FastAPI, MySQL y Docker.',
+    'proj.heading': 'Proyectos Destacados',
+    'proj.p1': 'Microservicio transaccional con bloqueo optimista en MySQL, validación estricta en FastAPI y auditoría en tiempo real.',
+    'proj.p1s1': '&gt; +3,500 req/seg bajo carga',
+    'proj.p1s2': '&gt; Cobertura de tests Pytest: 94%',
+    'proj.p2title': 'Cluster Multi-Servicio Dockerizado',
+    'proj.p2': 'Arquitectura reproducible con Docker Compose integrando API Python, base de datos MySQL con volúmenes persistentes y reverse proxy.',
+    'proj.p2s1': '&gt; Imágenes multi-stage &lt; 120MB',
+    'proj.p2s2': '&gt; Healthchecks automáticos',
+    'proj.p3title': 'Motor ETL &amp; Analytics',
+    'proj.p3': 'Pipeline asíncrono para ingesta masiva de eventos, normalización de datos y carga por lotes optimizada hacia MySQL.',
+    'proj.p3s1': '&gt; Reducción del 65% en tiempo de carga',
+    'proj.p3s2': '&gt; Logs estructurados en JSON',
+    'certs.heading': 'Certificaciones',
+    'certs.desc': 'Credenciales técnicas y especializaciones verificadas.',
+    'certs.c1title': 'Administrador de bases de datos',
+    'certs.c1meta': 'Jul. 2026 • Puntaje: 8.22 • Folio: 357B3C6C',
+    'certs.c2title': 'IA Generativa',
+    'certs.c2meta': 'Ago. 2026 • Puntaje: 9.0 • Folio: 99914AAF',
+    'certs.verify': 'Verificar autenticidad &rarr;',
+    'contact.heading': '¿Hablamos de tu próximo sistema?',
+    'contact.subheading': 'Diseñemos arquitecturas escalables, APIs de baja latencia o infraestructura contenerizada.',
+    'contact.avail': 'ONLINE • DISPONIBLE PARA PROYECTOS',
+    'contact.pitch': 'Abierto a oportunidades backend, diseño de APIs en FastAPI, optimización MySQL y despliegue con Docker.',
+    'contact.sla': '&lt; 24h respuesta',
+    'contact.channels': 'CANALES_DIRECTOS',
+    'contact.copy': 'Copiar',
+    'contact.copied': '✓ Copiado',
+    'contact.topicLabel': 'TIPO_DE_PROYECTO',
+    'contact.chip4': 'Consultoría',
+    'contact.nameLabel': 'Nombre',
+    'contact.namePh': 'Tu nombre o empresa',
+    'contact.emailLabel': 'Email',
+    'contact.emailPh': 'correo@ejemplo.com',
+    'contact.msgLabel': 'Payload (Mensaje)',
+    'contact.msgPh': 'Cuéntame sobre el proyecto backend, API o arquitectura...',
+    'contact.previewLabel': '// LIVE_JSON_PAYLOAD',
+    'contact.submit': 'Enviar Request &rarr;',
+    'contact.sent': '> HTTP 201 Created: Mensaje recibido de {name}. ¡Gracias por conectar!',
+    'footer.text': '&copy; 2026 Enmanuel Pérez Figueroa • Backend Engineering Portfolio'
+  },
+  en: {
+    'nav.stack': '// STACK',
+    'nav.api': '// LIVE_API',
+    'nav.projects': '// PROJECTS',
+    'nav.certs': '// CERTIFICATIONS',
+    'nav.contact': '// CONTACT',
+    'hero.title': 'Enmanuel Pérez Figueroa — High-Performance <span class="highlight">Backend</span> Systems.',
+    'hero.desc': 'Specialized in robust API architecture, relational database optimization, and containerized deployments. Clean code, low latency, and high availability.',
+    'hero.cta1': 'Try API Simulator',
+    'hero.cta2': 'View Architecture',
+    'hero.m1': 'Uptime SLA',
+    'hero.m2': 'Avg Latency',
+    'hero.m3': 'Dockerized',
+    'stack.heading': 'Infrastructure &amp; Technologies',
+    'stack.python': 'Asynchronous development with <code>asyncio</code>, strict static typing, design patterns, and pipeline automation.',
+    'stack.fastapi': 'Ultra-fast RESTful APIs, schema validation with Pydantic v2, JWT/OAuth2 auth, and automatic OpenAPI docs.',
+    'stack.mysql': 'Normalized relational modeling, advanced indexing, query optimization, ACID transactions, and safe migrations.',
+    'stack.docker': 'Multi-stage containerization, local orchestration with Docker Compose, isolated networks, and reproducible environments.',
+    'sim.heading': 'Interactive Terminal &amp; Endpoints',
+    'sim.desc': 'Click an endpoint to simulate a real request through FastAPI, MySQL, and Docker.',
+    'proj.heading': 'Featured Projects',
+    'proj.p1': 'Transactional microservice with optimistic locking in MySQL, strict validation in FastAPI, and real-time auditing.',
+    'proj.p1s1': '&gt; +3,500 req/sec under load',
+    'proj.p1s2': '&gt; Pytest coverage: 94%',
+    'proj.p2title': 'Dockerized Multi-Service Cluster',
+    'proj.p2': 'Reproducible Docker Compose architecture integrating a Python API, MySQL database with persistent volumes, and reverse proxy.',
+    'proj.p2s1': '&gt; Multi-stage images &lt; 120MB',
+    'proj.p2s2': '&gt; Automated healthchecks',
+    'proj.p3title': 'ETL &amp; Analytics Engine',
+    'proj.p3': 'Asynchronous pipeline for high-volume event ingestion, data normalization, and optimized batch loading into MySQL.',
+    'proj.p3s1': '&gt; 65% reduction in load time',
+    'proj.p3s2': '&gt; Structured JSON logging',
+    'certs.heading': 'Certifications',
+    'certs.desc': 'Verified technical credentials and specializations.',
+    'certs.c1title': 'Database Administrator',
+    'certs.c1meta': 'Jul. 2026 • Score: 8.22 • Folio: 357B3C6C',
+    'certs.c2title': 'Generative AI',
+    'certs.c2meta': 'Aug. 2026 • Score: 9.0 • Folio: 99914AAF',
+    'certs.verify': 'Verify authenticity &rarr;',
+    'contact.heading': 'Let’s talk about your next system',
+    'contact.subheading': 'Let’s design scalable architectures, low-latency APIs, or containerized infrastructure.',
+    'contact.avail': 'ONLINE • AVAILABLE FOR PROJECTS',
+    'contact.pitch': 'Open to backend opportunities, FastAPI design, MySQL optimization, and Docker deployments.',
+    'contact.sla': '&lt; 24h response',
+    'contact.channels': 'DIRECT_CHANNELS',
+    'contact.copy': 'Copy',
+    'contact.copied': '✓ Copied',
+    'contact.topicLabel': 'PROJECT_TYPE',
+    'contact.chip4': 'Consulting',
+    'contact.nameLabel': 'Name',
+    'contact.namePh': 'Your name or company',
+    'contact.emailLabel': 'Email',
+    'contact.emailPh': 'email@example.com',
+    'contact.msgLabel': 'Payload (Message)',
+    'contact.msgPh': 'Tell me about the backend project, API, or architecture...',
+    'contact.previewLabel': '// LIVE_JSON_PAYLOAD',
+    'contact.submit': 'Send Request &rarr;',
+    'contact.sent': '> HTTP 201 Created: Message received from {name}. Thanks for reaching out!',
+    'footer.text': '&copy; 2026 Enmanuel Pérez Figueroa • Backend Engineering Portfolio'
+  }
+};
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  rootEl.setAttribute('data-theme', theme);
+  localStorage.setItem('portfolio-theme', theme);
+  updateToggleLabels();
+}
+
+function updateToggleLabels() {
+  if (themeToggleBtn) {
+    if (currentTheme === 'dark') {
+      themeToggleBtn.textContent = currentLang === 'es' ? '☀ Claro' : '☀ Light';
+    } else {
+      themeToggleBtn.textContent = currentLang === 'es' ? '🌙 Oscuro' : '🌙 Dark';
+    }
+  }
+  if (langToggleBtn) {
+    langToggleBtn.innerHTML =
+      currentLang === 'es'
+        ? '<span class="lang-active">ES</span> / EN'
+        : 'ES / <span class="lang-active">EN</span>';
+  }
+}
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  rootEl.setAttribute('lang', lang);
+  localStorage.setItem('portfolio-lang', lang);
+  const dict = i18n[lang];
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n;
+    if (dict[key] !== undefined) {
+      el.innerHTML = dict[key];
+    }
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    const key = el.dataset.i18nPlaceholder;
+    if (dict[key] !== undefined) {
+      el.setAttribute('placeholder', dict[key]);
+    }
+  });
+
+  updateToggleLabels();
+  if (typeof updatePayloadPreview === 'function') {
+    updatePayloadPreview();
+  }
+}
+
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener('click', () => {
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+  });
+}
+
+if (langToggleBtn) {
+  langToggleBtn.addEventListener('click', () => {
+    applyLanguage(currentLang === 'es' ? 'en' : 'es');
+  });
+}
+
 // 1. Canvas Network Animation (Distributed Backend Nodes)
 const canvas = document.getElementById('network-canvas');
 const ctx = canvas.getContext('2d');
@@ -20,6 +212,10 @@ window.addEventListener('mouseout', () => {
   mouse.x = null;
   mouse.y = null;
 });
+
+function getParticleRgb() {
+  return currentTheme === 'light' ? '5, 150, 105' : '16, 185, 129';
+}
 
 class Particle {
   constructor() {
@@ -51,7 +247,7 @@ class Particle {
   draw() {
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(0, 240, 255, 0.55)';
+    ctx.fillStyle = `rgba(${getParticleRgb()}, ${currentTheme === 'light' ? 0.38 : 0.55})`;
     ctx.fill();
   }
 }
@@ -67,6 +263,7 @@ initParticles();
 
 function animateNetwork() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const rgb = getParticleRgb();
   for (let i = 0; i < particles.length; i++) {
     particles[i].update();
     particles[i].draw();
@@ -76,7 +273,7 @@ function animateNetwork() {
       const dist = Math.hypot(dx, dy);
       if (dist < 130) {
         ctx.beginPath();
-        ctx.strokeStyle = `rgba(0, 240, 255, ${0.14 * (1 - dist / 130)})`;
+        ctx.strokeStyle = `rgba(${rgb}, ${0.15 * (1 - dist / 130)})`;
         ctx.lineWidth = 0.8;
         ctx.moveTo(particles[i].x, particles[i].y);
         ctx.lineTo(particles[j].x, particles[j].y);
@@ -259,13 +456,67 @@ document.querySelectorAll('[data-tilt]').forEach((card) => {
   });
 });
 
-// 6. Contact Form Simulation
+// 6. Redesigned Contact Section: Copy Email, Topic Chips & Live JSON Payload
+const copyEmailBtn = document.getElementById('copy-email-btn');
+const copyEmailTag = document.getElementById('copy-email-tag');
+
+if (copyEmailBtn && copyEmailTag) {
+  copyEmailBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copyEmailBtn.dataset.copy);
+      copyEmailTag.textContent = i18n[currentLang]['contact.copied'];
+      setTimeout(() => {
+        copyEmailTag.textContent = i18n[currentLang]['contact.copy'];
+      }, 1800);
+    } catch {
+      copyEmailTag.textContent = copyEmailBtn.dataset.copy;
+    }
+  });
+}
+
+let selectedTopic = 'API / FastAPI';
+const topicChips = document.querySelectorAll('.topic-chip');
+const nameInput = document.getElementById('name');
+const emailInput = document.getElementById('email');
+const messageInput = document.getElementById('message');
+const payloadPreview = document.getElementById('payload-preview');
+
+function updatePayloadPreview() {
+  if (!payloadPreview) return;
+  const payload = {
+    sender: nameInput.value.trim() || (currentLang === 'es' ? 'Tu nombre' : 'Your name'),
+    email: emailInput.value.trim() || 'dev@domain.com',
+    topic: selectedTopic,
+    message: messageInput.value.trim() || (currentLang === 'es' ? 'Detalles del proyecto...' : 'Project details...')
+  };
+  payloadPreview.textContent = JSON.stringify(payload, null, 2);
+}
+
+topicChips.forEach((chip) => {
+  chip.addEventListener('click', () => {
+    topicChips.forEach((c) => c.classList.remove('active'));
+    chip.classList.add('active');
+    selectedTopic = chip.dataset.topic;
+    updatePayloadPreview();
+  });
+});
+
+[nameInput, emailInput, messageInput].forEach((el) => {
+  if (el) el.addEventListener('input', updatePayloadPreview);
+});
+
 const contactForm = document.getElementById('contact-form');
 const formFeedback = document.getElementById('form-feedback');
 
 contactForm.addEventListener('submit', (e) => {
   e.preventDefault();
-  const name = document.getElementById('name').value.trim();
-  formFeedback.textContent = `> HTTP 201 Created: Mensaje recibido de ${name}. ¡Gracias por conectar!`;
+  const name = nameInput.value.trim();
+  const tpl = i18n[currentLang]['contact.sent'];
+  formFeedback.textContent = tpl.replace('{name}', name);
   contactForm.reset();
+  updatePayloadPreview();
 });
+
+// Initialize Theme & Language
+applyTheme(currentTheme);
+applyLanguage(currentLang);

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,15 +21,23 @@
         <span class="brand-bracket">&lt;</span>DEV_BACKEND<span class="brand-bracket">/&gt;</span>
       </a>
       <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#stack">// STACK</a>
-        <a href="#simulator">// API_LIVE</a>
-        <a href="#projects">// PROYECTOS</a>
-        <a href="#certifications">// CERTIFICACIONES</a>
-        <a href="#contact">// CONTACTO</a>
+        <a href="#stack" data-i18n="nav.stack">// STACK</a>
+        <a href="#simulator" data-i18n="nav.api">// API_LIVE</a>
+        <a href="#projects" data-i18n="nav.projects">// PROYECTOS</a>
+        <a href="#certifications" data-i18n="nav.certs">// CERTIFICACIONES</a>
+        <a href="#contact" data-i18n="nav.contact">// CONTACTO</a>
       </nav>
-      <div class="system-status" title="Estado del sistema simulado">
-        <span class="status-dot"></span>
-        <span class="mono">SYS: ONLINE</span>
+      <div class="nav-controls">
+        <button id="lang-toggle" class="nav-pill mono" type="button" title="Cambiar idioma / Switch language">
+          <span class="lang-active">ES</span> / EN
+        </button>
+        <button id="theme-toggle" class="nav-pill mono" type="button" title="Cambiar tema claro/oscuro">
+          ☀ Claro
+        </button>
+        <div class="system-status" title="Estado del sistema simulado">
+          <span class="status-dot"></span>
+          <span class="mono">SYS: ONLINE</span>
+        </div>
       </div>
     </div>
   </header>
@@ -41,31 +49,31 @@
         <div class="terminal-pill mono">
           <span class="prompt">$</span> whoami --name="Enmanuel Pérez Figueroa"
         </div>
-        <h1>
-          Enmanuel Pérez — Sistemas <span class="highlight">Backend</span> de alto rendimiento.
+        <h1 data-i18n="hero.title">
+          Enmanuel Pérez Figueroa — Sistemas <span class="highlight">Backend</span> de alto rendimiento.
         </h1>
         <p class="subtitle mono">
           &gt; <span id="typewriter"></span><span class="cursor">_</span>
         </p>
-        <p class="hero-desc">
+        <p class="hero-desc" data-i18n="hero.desc">
           Especializado en arquitectura de APIs robustas, optimización de bases de datos relacionales y despliegue en contenedores. Código limpio, baja latencia y alta disponibilidad.
         </p>
         <div class="hero-actions">
-          <a href="#simulator" class="btn btn-primary">Probar API Simulator</a>
-          <a href="#projects" class="btn btn-outline">Ver Arquitectura</a>
+          <a href="#simulator" class="btn btn-primary" data-i18n="hero.cta1">Probar API Simulator</a>
+          <a href="#projects" class="btn btn-outline" data-i18n="hero.cta2">Ver Arquitectura</a>
         </div>
         <div class="hero-metrics">
           <div class="metric">
             <span class="metric-val mono" data-target="99.9">0</span><span class="metric-unit mono">%</span>
-            <span class="metric-label">Uptime SLA</span>
+            <span class="metric-label" data-i18n="hero.m1">Uptime SLA</span>
           </div>
           <div class="metric">
             <span class="metric-val mono" data-target="14">0</span><span class="metric-unit mono">ms</span>
-            <span class="metric-label">Latencia Media</span>
+            <span class="metric-label" data-i18n="hero.m2">Latencia Media</span>
           </div>
           <div class="metric">
             <span class="metric-val mono" data-target="100">0</span><span class="metric-unit mono">%</span>
-            <span class="metric-label">Dockerized</span>
+            <span class="metric-label" data-i18n="hero.m3">Dockerized</span>
           </div>
         </div>
       </div>
@@ -90,7 +98,7 @@
     <section id="stack" class="section container">
       <div class="section-header reveal">
         <span class="section-tag mono">// CORE_STACK</span>
-        <h2>Infraestructura &amp; Tecnologías</h2>
+        <h2 data-i18n="stack.heading">Infraestructura &amp; Tecnologías</h2>
       </div>
 
       <div class="stack-grid">
@@ -100,7 +108,7 @@
             <span class="tech-icon mono">py</span>
           </div>
           <h3>Python</h3>
-          <p>Desarrollo asíncrono con <code>asyncio</code>, tipado estático estricto, patrones de diseño y automatización de pipelines.</p>
+          <p data-i18n="stack.python">Desarrollo asíncrono con <code>asyncio</code>, tipado estático estricto, patrones de diseño y automatización de pipelines.</p>
           <div class="progress-bar"><div class="progress-fill" style="--w: 95%"></div></div>
         </article>
 
@@ -110,7 +118,7 @@
             <span class="tech-icon mono">⚡</span>
           </div>
           <h3>FastAPI</h3>
-          <p>APIs RESTful ultrarrápidas, validación de esquemas con Pydantic v2, autenticación JWT/OAuth2 y documentación OpenAPI automática.</p>
+          <p data-i18n="stack.fastapi">APIs RESTful ultrarrápidas, validación de esquemas con Pydantic v2, autenticación JWT/OAuth2 y documentación OpenAPI automática.</p>
           <div class="progress-bar"><div class="progress-fill" style="--w: 92%"></div></div>
         </article>
 
@@ -120,7 +128,7 @@
             <span class="tech-icon mono">db</span>
           </div>
           <h3>MySQL</h3>
-          <p>Modelado relacional normalizado, indexación avanzada, optimización de queries, transacciones ACID y migraciones seguras.</p>
+          <p data-i18n="stack.mysql">Modelado relacional normalizado, indexación avanzada, optimización de queries, transacciones ACID y migraciones seguras.</p>
           <div class="progress-bar"><div class="progress-fill" style="--w: 88%"></div></div>
         </article>
 
@@ -130,7 +138,7 @@
             <span class="tech-icon mono">🐳</span>
           </div>
           <h3>Docker</h3>
-          <p>Contenerización multi-stage, orquestación local con Docker Compose, redes aisladas y entornos reproducibles de desarrollo a producción.</p>
+          <p data-i18n="stack.docker">Contenerización multi-stage, orquestación local con Docker Compose, redes aisladas y entornos reproducibles de desarrollo a producción.</p>
           <div class="progress-bar"><div class="progress-fill" style="--w: 90%"></div></div>
         </article>
       </div>
@@ -140,8 +148,8 @@
     <section id="simulator" class="section container">
       <div class="section-header reveal">
         <span class="section-tag mono">// LIVE_API_SIMULATOR</span>
-        <h2>Terminal &amp; Endpoints Interactivos</h2>
-        <p class="section-desc">Haz clic en un endpoint para simular una petición real a través de FastAPI, MySQL y Docker.</p>
+        <h2 data-i18n="sim.heading">Terminal &amp; Endpoints Interactivos</h2>
+        <p class="section-desc" data-i18n="sim.desc">Haz clic en un endpoint para simular una petición real a través de FastAPI, MySQL y Docker.</p>
       </div>
 
       <div class="simulator-box reveal">
@@ -184,37 +192,37 @@
     <section id="projects" class="section container">
       <div class="section-header reveal">
         <span class="section-tag mono">// DEPLOYED_SYSTEMS</span>
-        <h2>Proyectos Destacados</h2>
+        <h2 data-i18n="proj.heading">Proyectos Destacados</h2>
       </div>
 
       <div class="projects-grid">
         <article class="project-card reveal">
           <div class="project-meta mono">FASTAPI • MYSQL • REDIS</div>
           <h3>Core Banking &amp; Ledger API</h3>
-          <p>Microservicio transaccional con bloqueo optimista en MySQL, validación estricta en FastAPI y auditoría en tiempo real.</p>
+          <p data-i18n="proj.p1">Microservicio transaccional con bloqueo optimista en MySQL, validación estricta en FastAPI y auditoría en tiempo real.</p>
           <ul class="project-specs mono">
-            <li>&gt; +3,500 req/seg bajo carga</li>
-            <li>&gt; Cobertura de tests Pytest: 94%</li>
+            <li data-i18n="proj.p1s1">&gt; +3,500 req/seg bajo carga</li>
+            <li data-i18n="proj.p1s2">&gt; Cobertura de tests Pytest: 94%</li>
           </ul>
         </article>
 
         <article class="project-card reveal">
           <div class="project-meta mono">DOCKER • PYTHON • NGINX</div>
-          <h3>Cluster Multi-Servicio Dockerizado</h3>
-          <p>Arquitectura reproducible con Docker Compose integrando API Python, base de datos MySQL con volúmenes persistentes y reverse proxy.</p>
+          <h3 data-i18n="proj.p2title">Cluster Multi-Servicio Dockerizado</h3>
+          <p data-i18n="proj.p2">Arquitectura reproducible con Docker Compose integrando API Python, base de datos MySQL con volúmenes persistentes y reverse proxy.</p>
           <ul class="project-specs mono">
-            <li>&gt; Imágenes multi-stage &lt; 120MB</li>
-            <li>&gt; Healthchecks automáticos</li>
+            <li data-i18n="proj.p2s1">&gt; Imágenes multi-stage &lt; 120MB</li>
+            <li data-i18n="proj.p2s2">&gt; Healthchecks automáticos</li>
           </ul>
         </article>
 
         <article class="project-card reveal">
           <div class="project-meta mono">PYTHON • ASYNCIO • SQL</div>
-          <h3>Motor ETL &amp; Analytics</h3>
-          <p>Pipeline asíncrono para ingesta masiva de eventos, normalización de datos y carga por lotes optimizada hacia MySQL.</p>
+          <h3 data-i18n="proj.p3title">Motor ETL &amp; Analytics</h3>
+          <p data-i18n="proj.p3">Pipeline asíncrono para ingesta masiva de eventos, normalización de datos y carga por lotes optimizada hacia MySQL.</p>
           <ul class="project-specs mono">
-            <li>&gt; Reducción del 65% en tiempo de carga</li>
-            <li>&gt; Logs estructurados en JSON</li>
+            <li data-i18n="proj.p3s1">&gt; Reducción del 65% en tiempo de carga</li>
+            <li data-i18n="proj.p3s2">&gt; Logs estructurados en JSON</li>
           </ul>
         </article>
       </div>
@@ -224,8 +232,8 @@
     <section id="certifications" class="section container">
       <div class="section-header reveal">
         <span class="section-tag mono">// CERTIFICATIONS</span>
-        <h2>Certificaciones</h2>
-        <p class="section-desc">Credenciales técnicas y especializaciones verificadas.</p>
+        <h2 data-i18n="certs.heading">Certificaciones</h2>
+        <p class="section-desc" data-i18n="certs.desc">Credenciales técnicas y especializaciones verificadas.</p>
       </div>
 
       <div class="certs-grid">
@@ -235,9 +243,9 @@
           </a>
           <div class="cert-info">
             <span class="tech-badge mono">FUNDACIÓN CARLOS SLIM • 83 HRS</span>
-            <h3>Administrador de bases de datos</h3>
-            <p class="mono">Jul. 2026 • Puntaje: 8.22 • Folio: 357B3C6C</p>
-            <a href="https://capacitateparaelempleo.org/verifica/07db1d20-af10-4e7f-ba0e-5ddcd83d3b9c/357b3c6c-d196-4250-b03d-3585d76eafc4" target="_blank" rel="noopener noreferrer" class="cert-link mono">Verificar autenticidad &rarr;</a>
+            <h3 data-i18n="certs.c1title">Administrador de bases de datos</h3>
+            <p class="mono" data-i18n="certs.c1meta">Jul. 2026 • Puntaje: 8.22 • Folio: 357B3C6C</p>
+            <a href="https://capacitateparaelempleo.org/verifica/07db1d20-af10-4e7f-ba0e-5ddcd83d3b9c/357b3c6c-d196-4250-b03d-3585d76eafc4" target="_blank" rel="noopener noreferrer" class="cert-link mono" data-i18n="certs.verify">Verificar autenticidad &rarr;</a>
           </div>
         </article>
 
@@ -247,45 +255,103 @@
           </a>
           <div class="cert-info">
             <span class="tech-badge mono">FUNDACIÓN CARLOS SLIM • 4 HRS</span>
-            <h3>IA Generativa</h3>
-            <p class="mono">Ago. 2026 • Puntaje: 9.0 • Folio: 99914AAF</p>
-            <a href="https://capacitateparaelempleo.org/verifica/07db1d20-af10-4e7f-ba0e-5ddcd83d3b9c/99914aaf-7d02-4fe2-a8b6-b2f3af354117" target="_blank" rel="noopener noreferrer" class="cert-link mono">Verificar autenticidad &rarr;</a>
+            <h3 data-i18n="certs.c2title">IA Generativa</h3>
+            <p class="mono" data-i18n="certs.c2meta">Ago. 2026 • Puntaje: 9.0 • Folio: 99914AAF</p>
+            <a href="https://capacitateparaelempleo.org/verifica/07db1d20-af10-4e7f-ba0e-5ddcd83d3b9c/99914aaf-7d02-4fe2-a8b6-b2f3af354117" target="_blank" rel="noopener noreferrer" class="cert-link mono" data-i18n="certs.verify">Verificar autenticidad &rarr;</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact Section (Redesigned) -->
     <section id="contact" class="section container">
       <div class="contact-box reveal">
         <div class="section-header">
           <span class="section-tag mono">// ESTABLISH_CONNECTION</span>
-          <h2>¿Hablamos de tu próximo sistema?</h2>
+          <h2 data-i18n="contact.heading">¿Hablamos de tu próximo sistema?</h2>
+          <p class="section-desc" data-i18n="contact.subheading">Diseñemos arquitecturas escalables, APIs de baja latencia o infraestructura contenerizada.</p>
         </div>
-        <form id="contact-form" class="contact-form">
-          <div class="form-row">
-            <div class="input-group">
-              <label for="name" class="mono">Nombre</label>
-              <input type="text" id="name" placeholder="Tu nombre o empresa" required />
+
+        <div class="contact-grid">
+          <!-- Left: Availability & Quick Channels -->
+          <aside class="contact-sidebar">
+            <div class="availability-card">
+              <div class="avail-badge mono">
+                <span class="status-dot"></span>
+                <span data-i18n="contact.avail">ONLINE • DISPONIBLE PARA PROYECTOS</span>
+              </div>
+              <p class="avail-text" data-i18n="contact.pitch">
+                Abierto a oportunidades backend, diseño de APIs en FastAPI, optimización MySQL y despliegue con Docker.
+              </p>
+              <div class="avail-meta mono">
+                <div><span class="meta-k">SLA:</span> <span data-i18n="contact.sla">&lt; 24h respuesta</span></div>
+                <div><span class="meta-k">TZ:</span> UTC-4 (AST)</div>
+              </div>
             </div>
-            <div class="input-group">
-              <label for="email" class="mono">Email</label>
-              <input type="email" id="email" placeholder="correo@ejemplo.com" required />
+
+            <div class="direct-channels">
+              <span class="channel-label mono" data-i18n="contact.channels">CANALES_DIRECTOS</span>
+              <button type="button" class="channel-btn mono" id="copy-email-btn" data-copy="enmanuelpf2@gmail.com">
+                <span>✉ enmanuelpf2@gmail.com</span>
+                <span class="copy-tag" id="copy-email-tag" data-i18n="contact.copy">Copiar</span>
+              </button>
+              <a href="https://github.com/Enmanuelpf2" target="_blank" rel="noopener noreferrer" class="channel-btn mono">
+                <span>⌘ github.com/Enmanuelpf2</span>
+                <span class="copy-tag">&rarr;</span>
+              </a>
             </div>
+
+            <div class="topic-selector">
+              <span class="channel-label mono" data-i18n="contact.topicLabel">TIPO_DE_PROYECTO</span>
+              <div class="topic-chips" id="topic-chips">
+                <button type="button" class="topic-chip active mono" data-topic="API / FastAPI">API / FastAPI</button>
+                <button type="button" class="topic-chip mono" data-topic="MySQL / DB">MySQL / DB</button>
+                <button type="button" class="topic-chip mono" data-topic="Docker / Infra">Docker / Infra</button>
+                <button type="button" class="topic-chip mono" data-topic="Consultoría" data-i18n="contact.chip4">Consultoría</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right: HTTP Request Builder Form -->
+          <div class="contact-form-panel">
+            <div class="request-bar mono">
+              <span class="method post">POST</span>
+              <span class="req-url">/api/v1/contact</span>
+              <span class="req-type">application/json</span>
+            </div>
+
+            <form id="contact-form" class="contact-form">
+              <div class="form-row">
+                <div class="input-group">
+                  <label for="name" class="mono" data-i18n="contact.nameLabel">Nombre</label>
+                  <input type="text" id="name" placeholder="Tu nombre o empresa" data-i18n-placeholder="contact.namePh" required />
+                </div>
+                <div class="input-group">
+                  <label for="email" class="mono" data-i18n="contact.emailLabel">Email</label>
+                  <input type="email" id="email" placeholder="correo@ejemplo.com" data-i18n-placeholder="contact.emailPh" required />
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="message" class="mono" data-i18n="contact.msgLabel">Payload (Mensaje)</label>
+                <textarea id="message" rows="3" placeholder="Cuéntame sobre el proyecto backend, API o arquitectura..." data-i18n-placeholder="contact.msgPh" required></textarea>
+              </div>
+
+              <div class="payload-box">
+                <div class="payload-header mono" data-i18n="contact.previewLabel">// LIVE_JSON_PAYLOAD</div>
+                <pre id="payload-preview" class="payload-preview mono"></pre>
+              </div>
+
+              <button type="submit" class="btn btn-primary mono" data-i18n="contact.submit">Enviar Request &rarr;</button>
+              <div id="form-feedback" class="form-feedback mono" aria-live="polite"></div>
+            </form>
           </div>
-          <div class="input-group">
-            <label for="message" class="mono">Payload (Mensaje)</label>
-            <textarea id="message" rows="4" placeholder="Cuéntame sobre el proyecto backend, API o arquitectura..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary mono">POST /api/v1/contact</button>
-          <div id="form-feedback" class="form-feedback mono" aria-live="polite"></div>
-        </form>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer container mono">
-    <span>&copy; 2026 Backend Engineering Portfolio • Built with HTML, CSS &amp; Vanilla JS</span>
+    <span data-i18n="footer.text">&copy; 2026 Enmanuel Pérez Figueroa • Backend Engineering Portfolio</span>
   </footer>
 
   <script src="js/main.js"></script>
