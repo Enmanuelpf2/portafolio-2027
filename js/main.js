@@ -218,4 +218,61 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     form.reset();
   });
+
+  // Animated purple network background
+  const canvas = document.getElementById('network-canvas');
+  const ctx = canvas?.getContext('2d');
+  if (canvas && ctx) {
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+    const nodes = Array.from({ length: 48 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: (Math.random() - 0.5) * 0.6,
+      r: Math.random() * 2 + 1.2
+    }));
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    function drawNetwork() {
+      ctx.clearRect(0, 0, width, height);
+      const isLight = html.getAttribute('data-theme') === 'light';
+      const dotColor = isLight ? 'rgba(124, 58, 237, 0.45)' : 'rgba(192, 132, 252, 0.65)';
+      const lineBase = isLight ? '124, 58, 237' : '192, 132, 252';
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > width) n.vx *= -1;
+        if (n.y < 0 || n.y > height) n.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor;
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dx = n.x - m.x;
+          const dy = n.y - m.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = `rgba(${lineBase}, ${(1 - dist / 140) * 0.28})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawNetwork);
+    }
+    drawNetwork();
+  }
 });
