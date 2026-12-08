@@ -6,354 +6,249 @@
   <title>Enmanuel Pérez Figueroa | Backend Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20261208" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
 </head>
 <body>
-  <!-- Fondo animado de red de nodos (Canvas JS) -->
-  <canvas id="network-canvas" aria-hidden="true"></canvas>
-  <div class="grid-overlay" aria-hidden="true"></div>
-
-  <!-- Barra de navegación -->
-  <header class="navbar">
-    <div class="container nav-content">
-      <a href="#hero" class="brand">
-        <span class="brand-bracket">&lt;</span>DEV_BACKEND<span class="brand-bracket">/&gt;</span>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#hero" class="brand mono">
+        <span class="brand-dot"></span>enmanuel.dev
       </a>
+
       <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#stack" data-i18n="nav.stack">// STACK</a>
-        <a href="#simulator" data-i18n="nav.api">// API_LIVE</a>
-        <a href="#projects" data-i18n="nav.projects">// PROYECTOS</a>
-        <a href="#certifications" data-i18n="nav.certs">// CERTIFICACIONES</a>
-        <a href="#contact" data-i18n="nav.contact">// CONTACTO</a>
+        <a href="#stack" data-i18n="nav.stack">Stack</a>
+        <a href="#simulator" data-i18n="nav.api">API Live</a>
+        <a href="#projects" data-i18n="nav.projects">Proyectos</a>
+        <a href="#certifications" data-i18n="nav.certs">Certificaciones</a>
+        <a href="#contact" data-i18n="nav.contact">Contacto</a>
       </nav>
-      <div class="nav-controls">
-        <button id="lang-toggle" class="nav-pill mono" type="button" title="Cambiar idioma / Switch language">
+
+      <div class="topbar-actions">
+        <button id="lang-toggle" class="pill-btn mono" type="button" aria-label="Cambiar idioma">
           <span class="lang-active">ES</span> / EN
         </button>
-        <button id="theme-toggle" class="nav-pill mono" type="button" title="Cambiar tema claro/oscuro">
+        <button id="theme-toggle" class="pill-btn mono" type="button" aria-label="Cambiar tema">
           ☀ Claro
         </button>
-        <div class="system-status" title="Estado del sistema simulado">
-          <span class="status-dot"></span>
-          <span class="mono">SYS: ONLINE</span>
-        </div>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section id="hero" class="hero container">
-      <div class="hero-text reveal">
-        <div class="terminal-pill mono">
-          <span class="prompt">$</span> whoami --name="Enmanuel Pérez Figueroa"
+      <div class="hero-content">
+        <div class="status-badge mono">
+          <span class="pulse-dot"></span>
+          <span data-i18n="hero.badge">Disponible para proyectos Backend</span>
         </div>
         <h1 data-i18n="hero.title">
-          Enmanuel Pérez Figueroa — Sistemas <span class="highlight">Backend</span> de alto rendimiento.
+          Enmanuel Pérez Figueroa — Arquitectura <span class="accent">Backend</span> de alto rendimiento.
         </h1>
-        <p class="subtitle mono">
-          &gt; <span id="typewriter"></span><span class="cursor">_</span>
+        <p class="typewriter-line mono">
+          <span class="prompt">&gt;</span> <span id="typewriter"></span><span class="cursor">_</span>
         </p>
         <p class="hero-desc" data-i18n="hero.desc">
-          Especializado en arquitectura de APIs robustas, optimización de bases de datos relacionales y despliegue en contenedores. Código limpio, baja latencia y alta disponibilidad.
+          Especializado en APIs RESTful con FastAPI, bases de datos relacionales MySQL y despliegue reproducible en Docker. Código limpio, baja latencia y alta disponibilidad.
         </p>
-        <div class="hero-actions">
+        <div class="hero-cta">
           <a href="#simulator" class="btn btn-primary" data-i18n="hero.cta1">Probar API Simulator</a>
-          <a href="#projects" class="btn btn-outline" data-i18n="hero.cta2">Ver Arquitectura</a>
-        </div>
-        <div class="hero-metrics">
-          <div class="metric">
-            <span class="metric-val mono" data-target="99.9">0</span><span class="metric-unit mono">%</span>
-            <span class="metric-label" data-i18n="hero.m1">Uptime SLA</span>
-          </div>
-          <div class="metric">
-            <span class="metric-val mono" data-target="14">0</span><span class="metric-unit mono">ms</span>
-            <span class="metric-label" data-i18n="hero.m2">Latencia Media</span>
-          </div>
-          <div class="metric">
-            <span class="metric-val mono" data-target="100">0</span><span class="metric-unit mono">%</span>
-            <span class="metric-label" data-i18n="hero.m3">Dockerized</span>
-          </div>
+          <a href="#projects" class="btn btn-secondary" data-i18n="hero.cta2">Ver Proyectos</a>
         </div>
       </div>
 
-      <div class="hero-visual reveal">
-        <div class="avatar-frame">
-          <div class="hud-corner top-left"></div>
-          <div class="hud-corner top-right"></div>
-          <div class="hud-corner bottom-left"></div>
-          <div class="hud-corner bottom-right"></div>
-          <div class="scan-line"></div>
-          <img src="assets/profile.jpg" alt="Foto de perfil de Enmanuel Pérez Figueroa" id="profile-img" />
-          <div class="hud-telemetry mono">
-            <span>ID: ENMANUEL_PEREZ</span>
-            <span>LOC: DOCKER_HOST</span>
+      <aside class="hero-card">
+        <div class="profile-header">
+          <img src="assets/profile.jpg" alt="Enmanuel Pérez Figueroa" class="avatar" />
+          <div>
+            <h2 class="profile-name">Enmanuel Pérez</h2>
+            <p class="profile-role mono">Backend Engineer</p>
           </div>
         </div>
-      </div>
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <span class="metric-val mono">99.98%</span>
+            <span class="metric-lbl" data-i18n="hero.m1">Uptime SLA</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val mono">&lt;18ms</span>
+            <span class="metric-lbl" data-i18n="hero.m2">Latencia Media</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val mono">100%</span>
+            <span class="metric-lbl" data-i18n="hero.m3">Dockerized</span>
+          </div>
+        </div>
+      </aside>
     </section>
 
-    <!-- Tech Stack Section -->
+    <!-- Stack Bento -->
     <section id="stack" class="section container">
-      <div class="section-header reveal">
-        <span class="section-tag mono">// CORE_STACK</span>
+      <div class="section-head">
+        <span class="section-tag mono">01 // STACK</span>
         <h2 data-i18n="stack.heading">Infraestructura &amp; Tecnologías</h2>
       </div>
-
-      <div class="stack-grid">
-        <article class="tech-card reveal" data-tilt>
+      <div class="bento-grid">
+        <article class="bento-card">
           <div class="card-top">
-            <span class="tech-badge mono">PYTHON 3.12+</span>
-            <span class="tech-icon mono">py</span>
+            <span class="tech-tag mono">PYTHON 3.12</span>
+            <span class="card-icon">⚡</span>
           </div>
-          <h3>Python</h3>
+          <h3>Python &amp; Asyncio</h3>
           <p data-i18n="stack.python">Desarrollo asíncrono con <code>asyncio</code>, tipado estático estricto, patrones de diseño y automatización de pipelines.</p>
-          <div class="progress-bar"><div class="progress-fill" style="--w: 95%"></div></div>
         </article>
-
-        <article class="tech-card reveal" data-tilt>
+        <article class="bento-card">
           <div class="card-top">
-            <span class="tech-badge mono">ASGI / PYDANTIC</span>
-            <span class="tech-icon mono">⚡</span>
+            <span class="tech-tag mono">FASTAPI</span>
+            <span class="card-icon">🚀</span>
           </div>
-          <h3>FastAPI</h3>
-          <p data-i18n="stack.fastapi">APIs RESTful ultrarrápidas, validación de esquemas con Pydantic v2, autenticación JWT/OAuth2 y documentación OpenAPI automática.</p>
-          <div class="progress-bar"><div class="progress-fill" style="--w: 92%"></div></div>
+          <h3>FastAPI &amp; Pydantic</h3>
+          <p data-i18n="stack.fastapi">APIs RESTful ultrarrápidas, validación de esquemas con Pydantic v2, autenticación JWT/OAuth2 y OpenAPI automático.</p>
         </article>
-
-        <article class="tech-card reveal" data-tilt>
+        <article class="bento-card">
           <div class="card-top">
-            <span class="tech-badge mono">RDBMS / SQL</span>
-            <span class="tech-icon mono">db</span>
+            <span class="tech-tag mono">MYSQL 8</span>
+            <span class="card-icon">🗄️</span>
           </div>
-          <h3>MySQL</h3>
+          <h3>MySQL &amp; ACID</h3>
           <p data-i18n="stack.mysql">Modelado relacional normalizado, indexación avanzada, optimización de queries, transacciones ACID y migraciones seguras.</p>
-          <div class="progress-bar"><div class="progress-fill" style="--w: 88%"></div></div>
         </article>
-
-        <article class="tech-card reveal" data-tilt>
+        <article class="bento-card">
           <div class="card-top">
-            <span class="tech-badge mono">CONTAINERS</span>
-            <span class="tech-icon mono">🐳</span>
+            <span class="tech-tag mono">DOCKER</span>
+            <span class="card-icon">🐳</span>
           </div>
-          <h3>Docker</h3>
-          <p data-i18n="stack.docker">Contenerización multi-stage, orquestación local con Docker Compose, redes aisladas y entornos reproducibles de desarrollo a producción.</p>
-          <div class="progress-bar"><div class="progress-fill" style="--w: 90%"></div></div>
+          <h3>Docker &amp; Compose</h3>
+          <p data-i18n="stack.docker">Contenerización multi-stage, orquestación local con Docker Compose, redes aisladas y entornos reproducibles.</p>
         </article>
       </div>
     </section>
 
-    <!-- Interactive FastAPI + MySQL + Docker Simulator -->
+    <!-- API Simulator -->
     <section id="simulator" class="section container">
-      <div class="section-header reveal">
-        <span class="section-tag mono">// LIVE_API_SIMULATOR</span>
+      <div class="section-head">
+        <span class="section-tag mono">02 // API_LIVE</span>
         <h2 data-i18n="sim.heading">Terminal &amp; Endpoints Interactivos</h2>
         <p class="section-desc" data-i18n="sim.desc">Haz clic en un endpoint para simular una petición real a través de FastAPI, MySQL y Docker.</p>
       </div>
-
-      <div class="simulator-box reveal">
-        <div class="endpoints-panel">
-          <div class="panel-title mono">ROUTES (FastAPI v0.115)</div>
-          <button class="endpoint-btn active" data-endpoint="health">
-            <span class="method get">GET</span>
-            <span class="path mono">/api/v1/health</span>
+      <div class="simulator-box">
+        <div class="endpoint-list">
+          <button class="endpoint-btn active mono" data-endpoint="health" type="button">
+            <span class="method get">GET</span> /api/v1/health
           </button>
-          <button class="endpoint-btn" data-endpoint="projects">
-            <span class="method get">GET</span>
-            <span class="path mono">/api/v1/projects</span>
+          <button class="endpoint-btn mono" data-endpoint="orders" type="button">
+            <span class="method post">POST</span> /api/v1/orders
           </button>
-          <button class="endpoint-btn" data-endpoint="docker">
-            <span class="method get">GET</span>
-            <span class="path mono">/api/v1/docker/ps</span>
-          </button>
-          <button class="endpoint-btn" data-endpoint="contact">
-            <span class="method post">POST</span>
-            <span class="path mono">/api/v1/ping</span>
+          <button class="endpoint-btn mono" data-endpoint="metrics" type="button">
+            <span class="method get">GET</span> /api/v1/metrics
           </button>
         </div>
-
-        <div class="console-panel">
-          <div class="console-header mono">
-            <div class="dots">
-              <span></span><span></span><span></span>
-            </div>
-            <span id="console-status">HTTP 200 OK • 11ms</span>
+        <div class="terminal-window">
+          <div class="terminal-bar mono">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span id="sim-status" class="sim-status">200 OK · 12ms</span>
           </div>
-          <div class="console-body mono">
-            <div class="log-stream" id="sql-log"></div>
-            <pre id="json-output"></pre>
-          </div>
+          <pre id="sim-output" class="mono"></pre>
         </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Projects -->
     <section id="projects" class="section container">
-      <div class="section-header reveal">
-        <span class="section-tag mono">// DEPLOYED_SYSTEMS</span>
+      <div class="section-head">
+        <span class="section-tag mono">03 // PROYECTOS</span>
         <h2 data-i18n="proj.heading">Proyectos Destacados</h2>
       </div>
-
       <div class="projects-grid">
-        <article class="project-card reveal">
-          <div class="project-meta mono">FASTAPI • MYSQL • REDIS</div>
-          <h3>Core Banking &amp; Ledger API</h3>
+        <article class="project-card">
+          <span class="tech-tag mono">FASTAPI · MYSQL · PYTEST</span>
+          <h3>Motor de Órdenes Transaccional</h3>
           <p data-i18n="proj.p1">Microservicio transaccional con bloqueo optimista en MySQL, validación estricta en FastAPI y auditoría en tiempo real.</p>
-          <ul class="project-specs mono">
+          <ul class="project-stats mono">
             <li data-i18n="proj.p1s1">&gt; +3,500 req/seg bajo carga</li>
             <li data-i18n="proj.p1s2">&gt; Cobertura de tests Pytest: 94%</li>
           </ul>
         </article>
-
-        <article class="project-card reveal">
-          <div class="project-meta mono">DOCKER • PYTHON • NGINX</div>
+        <article class="project-card">
+          <span class="tech-tag mono">DOCKER · NGINX · PYTHON</span>
           <h3 data-i18n="proj.p2title">Cluster Multi-Servicio Dockerizado</h3>
           <p data-i18n="proj.p2">Arquitectura reproducible con Docker Compose integrando API Python, base de datos MySQL con volúmenes persistentes y reverse proxy.</p>
-          <ul class="project-specs mono">
+          <ul class="project-stats mono">
             <li data-i18n="proj.p2s1">&gt; Imágenes multi-stage &lt; 120MB</li>
-            <li data-i18n="proj.p2s2">&gt; Healthchecks automáticos</li>
-          </ul>
-        </article>
-
-        <article class="project-card reveal">
-          <div class="project-meta mono">PYTHON • ASYNCIO • SQL</div>
-          <h3 data-i18n="proj.p3title">Motor ETL &amp; Analytics</h3>
-          <p data-i18n="proj.p3">Pipeline asíncrono para ingesta masiva de eventos, normalización de datos y carga por lotes optimizada hacia MySQL.</p>
-          <ul class="project-specs mono">
-            <li data-i18n="proj.p3s1">&gt; Reducción del 65% en tiempo de carga</li>
-            <li data-i18n="proj.p3s2">&gt; Logs estructurados en JSON</li>
+            <li data-i18n="proj.p2s2">&gt; Zero-downtime local deploy</li>
           </ul>
         </article>
       </div>
     </section>
 
-    <!-- Certifications Section -->
+    <!-- Certifications -->
     <section id="certifications" class="section container">
-      <div class="section-header reveal">
-        <span class="section-tag mono">// CERTIFICATIONS</span>
-        <h2 data-i18n="certs.heading">Certificaciones</h2>
-        <p class="section-desc" data-i18n="certs.desc">Credenciales técnicas y especializaciones verificadas.</p>
+      <div class="section-head">
+        <span class="section-tag mono">04 // CERTIFICACIONES</span>
+        <h2 data-i18n="certs.heading">Certificaciones Verificadas</h2>
       </div>
-
       <div class="certs-grid">
-        <article class="cert-card reveal" data-tilt>
-          <a href="assets/cert-1.pdf" target="_blank" rel="noopener noreferrer" class="cert-preview" title="Abrir certificado en PDF">
+        <article class="cert-card">
+          <a href="assets/cert-1.pdf" target="_blank" rel="noopener noreferrer" class="cert-img-wrap">
             <img src="assets/cert-1.png" alt="Certificado Administrador de bases de datos - Enmanuel Pérez Figueroa" />
           </a>
-          <div class="cert-info">
-            <span class="tech-badge mono">FUNDACIÓN CARLOS SLIM • 83 HRS</span>
-            <h3 data-i18n="certs.c1title">Administrador de bases de datos</h3>
-            <p class="mono" data-i18n="certs.c1meta">Jul. 2026 • Puntaje: 8.22 • Folio: 357B3C6C</p>
+          <div class="cert-body">
+            <h3>Administrador de Bases de Datos</h3>
             <a href="https://capacitateparaelempleo.org/verifica/07db1d20-af10-4e7f-ba0e-5ddcd83d3b9c/357b3c6c-d196-4250-b03d-3585d76eafc4" target="_blank" rel="noopener noreferrer" class="cert-link mono" data-i18n="certs.verify">Verificar autenticidad &rarr;</a>
           </div>
         </article>
-
-        <article class="cert-card reveal" data-tilt>
-          <a href="assets/cert-2.pdf" target="_blank" rel="noopener noreferrer" class="cert-preview" title="Abrir certificado en PDF">
+        <article class="cert-card">
+          <a href="assets/cert-2.pdf" target="_blank" rel="noopener noreferrer" class="cert-img-wrap">
             <img src="assets/cert-2.png" alt="Certificado IA Generativa - Enmanuel Pérez Figueroa" />
           </a>
-          <div class="cert-info">
-            <span class="tech-badge mono">FUNDACIÓN CARLOS SLIM • 4 HRS</span>
-            <h3 data-i18n="certs.c2title">IA Generativa</h3>
-            <p class="mono" data-i18n="certs.c2meta">Ago. 2026 • Puntaje: 9.0 • Folio: 99914AAF</p>
+          <div class="cert-body">
+            <h3>IA Generativa</h3>
             <a href="https://capacitateparaelempleo.org/verifica/07db1d20-af10-4e7f-ba0e-5ddcd83d3b9c/99914aaf-7d02-4fe2-a8b6-b2f3af354117" target="_blank" rel="noopener noreferrer" class="cert-link mono" data-i18n="certs.verify">Verificar autenticidad &rarr;</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Contact Section (Redesigned) -->
+    <!-- Contact -->
     <section id="contact" class="section container">
-      <div class="contact-box reveal">
-        <div class="section-header">
-          <span class="section-tag mono">// ESTABLISH_CONNECTION</span>
-          <h2 data-i18n="contact.heading">¿Hablamos de tu próximo sistema?</h2>
-          <p class="section-desc" data-i18n="contact.subheading">Diseñemos arquitecturas escalables, APIs de baja latencia o infraestructura contenerizada.</p>
-        </div>
-
-        <div class="contact-grid">
-          <!-- Left: Availability & Quick Channels -->
-          <aside class="contact-sidebar">
-            <div class="availability-card">
-              <div class="avail-badge mono">
-                <span class="status-dot"></span>
-                <span data-i18n="contact.avail">ONLINE • DISPONIBLE PARA PROYECTOS</span>
-              </div>
-              <p class="avail-text" data-i18n="contact.pitch">
-                Abierto a oportunidades backend, diseño de APIs en FastAPI, optimización MySQL y despliegue con Docker.
-              </p>
-              <div class="avail-meta mono">
-                <div><span class="meta-k">SLA:</span> <span data-i18n="contact.sla">&lt; 24h respuesta</span></div>
-                <div><span class="meta-k">TZ:</span> UTC-4 (AST)</div>
-              </div>
-            </div>
-
-            <div class="direct-channels">
-              <span class="channel-label mono" data-i18n="contact.channels">CANALES_DIRECTOS</span>
-              <button type="button" class="channel-btn mono" id="copy-email-btn" data-copy="enmanuelpf2@gmail.com">
-                <span>✉ enmanuelpf2@gmail.com</span>
-                <span class="copy-tag" id="copy-email-tag" data-i18n="contact.copy">Copiar</span>
-              </button>
-              <a href="https://github.com/Enmanuelpf2" target="_blank" rel="noopener noreferrer" class="channel-btn mono">
-                <span>⌘ github.com/Enmanuelpf2</span>
-                <span class="copy-tag">&rarr;</span>
-              </a>
-            </div>
-
-            <div class="topic-selector">
-              <span class="channel-label mono" data-i18n="contact.topicLabel">TIPO_DE_PROYECTO</span>
-              <div class="topic-chips" id="topic-chips">
-                <button type="button" class="topic-chip active mono" data-topic="API / FastAPI">API / FastAPI</button>
-                <button type="button" class="topic-chip mono" data-topic="MySQL / DB">MySQL / DB</button>
-                <button type="button" class="topic-chip mono" data-topic="Docker / Infra">Docker / Infra</button>
-                <button type="button" class="topic-chip mono" data-topic="Consultoría" data-i18n="contact.chip4">Consultoría</button>
-              </div>
-            </div>
-          </aside>
-
-          <!-- Right: HTTP Request Builder Form -->
-          <div class="contact-form-panel">
-            <div class="request-bar mono">
-              <span class="method post">POST</span>
-              <span class="req-url">/api/v1/contact</span>
-              <span class="req-type">application/json</span>
-            </div>
-
-            <form id="contact-form" class="contact-form">
-              <div class="form-row">
-                <div class="input-group">
-                  <label for="name" class="mono" data-i18n="contact.nameLabel">Nombre</label>
-                  <input type="text" id="name" placeholder="Tu nombre o empresa" data-i18n-placeholder="contact.namePh" required />
-                </div>
-                <div class="input-group">
-                  <label for="email" class="mono" data-i18n="contact.emailLabel">Email</label>
-                  <input type="email" id="email" placeholder="correo@ejemplo.com" data-i18n-placeholder="contact.emailPh" required />
-                </div>
-              </div>
-              <div class="input-group">
-                <label for="message" class="mono" data-i18n="contact.msgLabel">Payload (Mensaje)</label>
-                <textarea id="message" rows="3" placeholder="Cuéntame sobre el proyecto backend, API o arquitectura..." data-i18n-placeholder="contact.msgPh" required></textarea>
-              </div>
-
-              <div class="payload-box">
-                <div class="payload-header mono" data-i18n="contact.previewLabel">// LIVE_JSON_PAYLOAD</div>
-                <pre id="payload-preview" class="payload-preview mono"></pre>
-              </div>
-
-              <button type="submit" class="btn btn-primary mono" data-i18n="contact.submit">Enviar Request &rarr;</button>
-              <div id="form-feedback" class="form-feedback mono" aria-live="polite"></div>
-            </form>
+      <div class="section-head">
+        <span class="section-tag mono">05 // CONTACTO</span>
+        <h2 data-i18n="contact.heading">Hablemos de tu próximo sistema</h2>
+      </div>
+      <div class="contact-grid">
+        <form id="contact-form" class="contact-form">
+          <div class="field">
+            <label for="name" data-i18n="contact.name">Nombre</label>
+            <input id="name" name="name" type="text" required placeholder="Tu nombre" />
           </div>
+          <div class="field">
+            <label for="email" data-i18n="contact.email">Correo</label>
+            <input id="email" name="email" type="email" required placeholder="tu@correo.com" />
+          </div>
+          <div class="field">
+            <label for="message" data-i18n="contact.msg">Mensaje</label>
+            <textarea id="message" name="message" rows="4" required placeholder="Cuéntame sobre tu proyecto..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="contact.send">Enviar Mensaje</button>
+          <p id="form-feedback" class="form-feedback mono" aria-live="polite"></p>
+        </form>
+
+        <div class="contact-channels">
+          <h3 data-i18n="contact.direct">Canales Directos</h3>
+          <p data-i18n="contact.directDesc">Disponible para roles Backend, consultoría de APIs y arquitectura en contenedores.</p>
+          <a href="https://github.com/Enmanuelpf2" target="_blank" rel="noopener noreferrer" class="channel-link mono">
+            ⌘ github.com/Enmanuelpf2
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer container mono">
-    <span data-i18n="footer.text">&copy; 2026 Enmanuel Pérez Figueroa • Backend Engineering Portfolio</span>
+  <footer class="footer container">
+    <p class="mono">&copy; 2026 Enmanuel Pérez Figueroa · Backend Engineer</p>
   </footer>
 
-  <script src="js/main.js?v=20261208"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
